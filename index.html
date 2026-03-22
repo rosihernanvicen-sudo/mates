@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>Tiempo Transcurrido</title>
+  <style>
+    body { font-family: Arial; padding: 20px; background: #f2f2f2; }
+    .card { max-width: 400px; margin: auto; background: white; padding: 20px; border-radius: 10px; }
+    input, button { width: 100%; padding: 10px; margin-top: 10px; font-size: 16px; }
+    .result { margin-top: 20px; padding: 15px; background: #eee; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class='card'>
+    <h2>Tiempo Transcurrido</h2>
+    <p>Introduce una fecha:</p>
+    <input type='date' id='fecha'>
+    <button onclick='calcular()'>Calcular</button>
+    <div id='resultado' class='result'></div>
+  </div>
+<script>
+function calcular(){
+  const fecha = document.getElementById('fecha').value;
+  if(!fecha){ return; }
+  const inicio = new Date(fecha);
+  const ahora = new Date();
+  const diff = ahora - inicio;
+  if(diff < 0){ document.getElementById('resultado').innerHTML = 'La fecha es futura.'; return; }
+  const segundos = Math.floor(diff/1000);
+  const minutos = Math.floor(segundos/60);
+  const horas = Math.floor(minutos/60);
+  const dias = Math.floor(horas/24);
+  const años = Math.floor(dias/365);
+  const meses = Math.floor((dias%365)/30);
+  const diasRest = dias - años*365 - meses*30;
+  document.getElementById('resultado').innerHTML =
+    `<p><b>Años:</b> ${años}</p>
+     <p><b>Meses:</b> ${meses}</p>
+     <p><b>Días:</b> ${diasRest}</p>
+     <p><b>Horas totales:</b> ${horas}</p>
+     <p><b>Minutos totales:</b> ${minutos}</p>
+     <p><b>Segundos totales:</b> ${segundos}</p>`;
+}
+</script>
+</body>
+</html>
